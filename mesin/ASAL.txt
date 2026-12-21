@@ -1,0 +1,12 @@
+StudyPaw menyertakan berkas PHP CLI dan ekstensi yang dibutuhkan dari arsip resmi PHP untuk Windows x64.
+
+This product includes PHP software, freely available from <http://www.php.net/software/>.
+
+Arsip asli
+https://downloads.php.net/~windows/releases/php-8.4.29-nts-Win32-vs17-x64.zip
+SHA-256 ed349675f2a8d34dd19867285465ee594e24157c4969c1fe7538366892f0eaa6
+
+Berkas EXE dan DLL yang digunakan disalin tanpa modifikasi dari arsip tersebut.
+Lisensi ada di license.txt, readme-redist-bins.txt, serta direktori lisensi.
+Sumber PHP tersedia di https://github.com/php/php-src/tree/php-8.4.29
+SQLite tersedia di https://sqlite.org/

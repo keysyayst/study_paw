@@ -1,0 +1,53 @@
+STUDYPAW • MYSQL • WINDOWS x64
+
+1. Hentikan peluncur StudyPaw lama dengan Ctrl+C. Simpan folder lama.
+2. Ekstrak seluruh ZIP baru ke Documents. Buka folder StudyPaw-MySQL.
+3. Di Laragon, jalankan MySQL. Biarkan MySQL menyala selama menggunakan StudyPaw.
+4. Gunakan pengaturan yang sesuai dengan MySQL di laptopmu.
+   Bawaan paket memakai 127.0.0.1, port 3306, akun root, kata sandi kosong, dan database studypaw.
+   Kalau berbeda, klik ATUR-MYSQL.bat, sesuaikan DB_HOST, DB_PORT, DB_USERNAME, DB_PASSWORD
+   dan bila perlu DB_DATABASE. Simpan di Notepad dengan Ctrl+S. Tidak perlu mengubah
+   kata sandi MySQL atau versi PHP di Laragon.
+5. Jika sebelumnya sudah pernah menyimpan data, baca bagian IMPOR di bawah sebelum daftar.
+   Jika baru mulai, klik MULAI-WINDOWS.bat. Tunggu tulisan StudyPaw siap.
+   Browser terbuka otomatis. Pilih Daftar gratis untuk akun baru.
+6. Gunakan Ctrl+C untuk berhenti. Saat mau belajar lagi, nyalakan MySQL dan buka
+   MULAI-WINDOWS.bat. Gunakan nama database yang sama.
+
+IMPOR DARI VERSI SQLITE (opsional, sekali saja)
+
+- Kalau masih ada timer atau draf Feynman di browser lama, simpan dulu menjadi sesi
+  belajar atau Smart Notes. Draf lama di browser tidak ada dalam file SQLite.
+- Hentikan aplikasi lama dan baru. MySQL di Laragon harus tetap aktif.
+- Klik IMPOR-DATA-LAMA.bat SEBELUM mendaftar akun baru.
+- Tempel lokasi folder proyek lama yang berisi artisan dan database, lalu tekan Enter.
+  Contoh: C:\laragon\www\StudyPaw
+  Boleh juga menempel alamat lengkap file database\database.sqlite yang lama.
+- Jaga folder lama dan lampiran di storage\app\private\papers tetap lengkap.
+- Setelah impor sukses, klik MULAI-WINDOWS.bat dan masuk dengan akun lama.
+- Jika tujuan sudah berisi akun, impor akan berhenti. Untuk impor terpisah,
+  gunakan ATUR-MYSQL.bat dan tentukan nama baru, misalnya studypaw_lama.
+  Tidak ada data yang digabung atau dihapus. Jangan menyalin .env dari versi lama.
+
+CARA MENGECEK
+
+Di pengelola database Laragon, buka koneksi yang sama dan refresh daftar database.
+Buka studypaw. Periksa tabel users, study_items, study_sessions, study_workspace
+dan study_pdf_parts. Sesi yang sudah disimpan muncul di study_sessions.
+
+JIKA ADA KENDALA
+
+- MySQL belum terjangkau: cek layanan MySQL dan nomor port di Laragon.
+- Login MySQL gagal: gunakan ATUR-MYSQL.bat untuk memasukkan akun database yang benar.
+  Jika akun tidak punya izin membuat database, buat database kosong lebih dulu
+  dan berikan akses untuk akun tersebut. Gunakan nama yang sama di DB_DATABASE.
+- PHP 8.6 atau peringatan Deprecated: pastikan menjalankan MULAI-WINDOWS.bat dari
+  folder baru. Paket ini memanggil PHP 8.4.29 secara langsung.
+- Jika VCRUNTIME140.dll hilang, Microsoft Visual C++ Redistributable x64 tersedia di
+  https://aka.ms/vc14/vc_redist.x64.exe
+- Baca pesan terminal dan StudyPaw\storage\logs\laravel.log atau php.log.
+  Jangan kirim isi .env, kata sandi, atau database kepada orang lain.
+
+Paket sudah menyertakan PHP, ekstensi PDO MySQL, dan dependensi Laravel.
+MySQL disediakan Laragon. Tidak perlu menjalankan npm, Composer atau Apache.
+Panduan lengkap ada di StudyPaw\README.md dan StudyPaw\TUBES-MANJAR.md.
