@@ -1,0 +1,346 @@
+'use strict';
+// Isi panduan. Gunakan **teks** untuk menandai tombol dan menu.
+// Setiap artikel memiliki ID permanen yang juga menjadi tautan berbagi.
+const groups = [
+  {
+    id: 'awal',
+    name: 'Mulai di sini',
+    icon: 'rocket',
+    color: 'peach',
+    description: 'Kenalan dengan StudyPaw, buat akun, dan mulai sesi pertamamu.',
+  },
+  {
+    id: 'rencana',
+    name: 'Tugas & catatan',
+    icon: 'notebook-pen',
+    color: 'mint',
+    description: 'Susun tugas harian dan rapikan materi kuliah di Smart Notes.',
+  },
+  {
+    id: 'mode',
+    name: 'Mode belajar',
+    icon: 'timer',
+    color: 'violet',
+    description: 'Atur waktu dengan Pomodoro dan pahami konsep lewat Feynman.',
+  },
+  {
+    id: 'kartu',
+    name: 'Flashcard & ulasan',
+    icon: 'layers',
+    color: 'sky',
+    description: 'Buat kartu, latih ingatan, dan jadwalkan pengulangan materi.',
+  },
+  {
+    id: 'riset',
+    name: 'Riset & skripsi',
+    icon: 'graduation-cap',
+    color: 'rose',
+    description: 'Simpan jurnal, kelola revisi, dan pantau progres setiap tahap.',
+  },
+  {
+    id: 'progres',
+    name: 'Progres & akun',
+    icon: 'chart-no-axes-column',
+    color: 'honey',
+    description: 'Baca statistik, tentukan target kemampuan, dan atur profil.',
+  },
+];
+const guides = [
+  {
+    id: 'tentang',
+    group: 'awal',
+    title: 'Apa itu StudyPaw?',
+    page: 'home',
+    intro:
+      'StudyPaw adalah ruang belajar pribadi untuk menyusun tugas, menyimpan materi kuliah, dan mencatat waktu belajar. Mochi, si kucing jingga, menemanimu selama sesi fokus.',
+    heading: 'Kenali ruang belajarmu',
+    steps: [
+      'Lihat **Beranda** untuk memeriksa tugas hari ini, catatan, dan durasi yang sudah kamu capai.',
+      'Gunakan **Tugas Saya** untuk menentukan apa yang perlu dikerjakan. Di **Ruang Fokus**, pilih Pomodoro, Feynman, Active Recall, atau Spaced Repetition.',
+      'Simpan pemahamanmu di **Smart Notes** atau ubah poin penting menjadi **Flashcard**.',
+      'Kelola sumber bacaan di **Research Manager** dan catat hasil bimbingan di **Progres Skripsi**.',
+      'Tinjau waktu belajarmu di **Statistik**. Gunakan **Learning Roadmap** untuk mengikuti perkembangan kemampuan jangka panjang.',
+    ],
+    tip: 'Coba satu topik dulu. Misalnya, buat tugas “Pahami cara kerja DNS”, belajar selama 25 menit, lalu tulis satu pertanyaan untuk diulas besok.',
+  },
+  {
+    id: 'akun',
+    group: 'awal',
+    title: 'Membuat akun dan masuk',
+    page: 'masuk',
+    intro:
+      'Gunakan akun yang sama setiap kali membuka StudyPaw agar catatan, sesi, dan progresmu tetap terkumpul.',
+    steps: [
+      'Buka **StudyPaw**. Kalau kamu sudah punya akun, isi email dan kata sandi lalu tekan **Masuk**.',
+      'Untuk membuat akun, pilih **Daftar gratis** jika tombolnya tersedia. Isi nama panggilan, email, dan kata sandi sepanjang 8–72 karakter. Ulangi kata sandi yang sama.',
+      'Centang **Isi dengan data contoh untuk demo** bila ingin mencoba fitur dengan contoh isi. Biarkan kosong untuk memulai dari awal.',
+      'Pilih **Daftar sekarang**. Setelah masuk, buka **Pengaturan** untuk menyesuaikan target harian.',
+    ],
+    tip: 'Jika pilihan daftar tidak muncul, pendaftaran mandiri sedang ditutup. Hubungi pengelola StudyPaw untuk menanyakan akses.',
+  },
+  {
+    id: 'sesi-pertama',
+    group: 'awal',
+    title: 'Memulai sesi belajar pertama',
+    page: 'focus',
+    intro:
+      'Mulai dari satu hasil kecil yang bisa kamu cek, misalnya menyelesaikan ringkasan satu jurnal.',
+    steps: [
+      'Buka **Tugas Saya** dan pilih **Tambah tugas**. Tulis hasil yang ingin dicapai, pilih tanggal hari ini, lalu simpan.',
+      'Masuk ke **Ruang Fokus** dan pilih **Pomodoro**. Isi **Topik sesi** dengan judul tugas agar mudah dikenali di riwayat.',
+      'Tekan **Mulai Fokus**. Jika kamu harus meninggalkan meja, gunakan **Jeda** lalu lanjutkan saat siap.',
+      'Tunggu hingga waktu fokus habis atau tekan tombol centang **Selesai dan simpan** jika selesai lebih awal.',
+      'Buka **Statistik** untuk memeriksa durasi yang tercatat. Kembali ke **Tugas Saya** dan centang tugas jika hasilnya sudah selesai.',
+    ],
+    tip: 'Menyimpan durasi dan menandai tugas selesai adalah dua langkah terpisah. Satu tugas boleh dikerjakan dalam beberapa sesi.',
+  },
+  {
+    id: 'tugas',
+    group: 'rencana',
+    title: 'Mengatur tugas dan tenggat',
+    page: 'tasks',
+    intro:
+      'Daftar tugas membantu memisahkan apa yang perlu dikerjakan hari ini dari rencana untuk hari berikutnya.',
+    steps: [
+      'Pilih **Tugas Saya** lalu **Tambah tugas**. Isi judul yang spesifik, misalnya “Periksa ulang tabel hasil pengujian”.',
+      'Isi mata kuliah atau kategori, tanggal, dan prioritas **Tinggi**, **Sedang**, atau **Rendah**. Pilih **Simpan**.',
+      'Gunakan pilihan tanggal untuk melihat agenda tertentu. Untuk menemukan tugas lama, pilih **Semua tanggal** atau filter **Terlewat**.',
+      'Tekan judul tugas bila perlu memindahkan tanggal atau mengubah prioritas. Centang tugas setelah selesai. Tekan kembali tanda centang untuk membukanya lagi.',
+    ],
+    tip: 'Tekan ikon lonceng untuk melihat tugas yang belum selesai, tugas terlewat, dan kartu yang siap diulas.',
+  },
+  {
+    id: 'catatan',
+    group: 'rencana',
+    title: 'Menulis dan mencari Smart Notes',
+    page: 'notes',
+    intro: 'Simpan satu konsep per catatan agar mudah dicari menjelang ujian.',
+    steps: [
+      'Buka **Smart Notes** dan pilih **Tambah catatan**. Isi judul dan mata kuliah, lalu tulis materi di **Isi catatan**.',
+      'Tambahkan tag yang dipisahkan koma, misalnya “jaringan, DNS, praktikum”.',
+      'Centang **Sematkan di atas** untuk catatan yang sering dipakai, kemudian pilih **Simpan**.',
+      'Gunakan pencarian atau filter mata kuliah untuk menemukan catatan. Buka catatan lalu pilih **Edit** jika ada perubahan.',
+      'Tekan ikon pin untuk menyematkan atau melepas sematan tanpa membuka editor.',
+    ],
+    tip: 'Gunakan ejaan mata kuliah yang konsisten agar semua catatan terkait muncul dalam satu filter.',
+  },
+  {
+    id: 'catatan-ke-kartu',
+    group: 'rencana',
+    title: 'Mengubah catatan menjadi flashcard',
+    page: 'notes',
+    intro: 'Gunakan catatan yang sudah ada sebagai bahan kartu latihan tanpa mengetik ulang dari awal.',
+    steps: [
+      'Di **Smart Notes**, buka catatan yang ingin diulas lalu pilih **Jadikan flashcard**.',
+      'Periksa pertanyaan dan jawaban yang terisi dari catatan. Kolom jawaban mengambil hingga 5.000 karakter pertama. Ubah judul menjadi pertanyaan dan ringkas jawaban menjadi satu gagasan.',
+      'Pastikan mata kuliahnya benar dan pilih **Simpan**. Buka **Flashcard** untuk mengecek kartu baru.',
+      'Untuk materi yang panjang, ulangi langkah tadi dengan pertanyaan lain.',
+    ],
+    tip: 'Contohnya, ubah judul “DNS” menjadi “Apa fungsi DNS?” dengan jawaban “Membantu menerjemahkan nama domain menjadi alamat IP.” Catatan asli tetap tersedia.',
+  },
+  {
+    id: 'pomodoro',
+    group: 'mode',
+    title: 'Belajar dengan Pomodoro',
+    page: 'focus',
+    intro:
+      'Pomodoro membagi waktu menjadi sesi fokus dan istirahat. Pengaturan awalnya 25 menit fokus dan 5 menit istirahat.',
+    steps: [
+      'Di **Ruang Fokus**, pilih **Pomodoro**. Ketik topik agar kamu bisa mengenali sesi ini di Statistik.',
+      'Tekan **Mulai Fokus**. Gunakan **Jeda** saat perlu berhenti sebentar, kemudian lanjutkan hitungan.',
+      'Jika waktu fokus habis, sesi penuh tersimpan otomatis. Jika pekerjaan selesai lebih awal, pilih tanda centang **Selesai dan simpan**.',
+      'Setelah sesi penuh, mulai istirahat saat siap atau gunakan **Lewati istirahat**. Setiap empat putaran penuh, jatah istirahat menjadi tiga kali durasi biasa.',
+      'Untuk mengubah pola waktunya, buka **Pengaturan**, isi durasi fokus dan istirahat, lalu pilih **Simpan pengaturan**. Perubahan berlaku pada sesi baru.',
+    ],
+    tip: 'Waktu istirahat tidak menambah jam belajar. Gunakan tombol centang jika ingin menyimpan durasi yang sudah berjalan. Atur ulang akan membuang hitungan sesi tersebut.',
+  },
+  {
+    id: 'feynman',
+    group: 'mode',
+    title: 'Memahami konsep dengan Feynman',
+    page: 'focus',
+    intro:
+      'Coba jelaskan konsep dengan kalimat sendiri. Saat penjelasanmu tersendat, kamu menemukan bagian yang perlu dibaca ulang.',
+    steps: [
+      'Buka **Ruang Fokus** dan pilih **Feynman**. Jalankan stopwatch jika ingin mencatat waktu belajar.',
+      'Pada **Pilih satu konsep**, tulis materi yang ingin kamu kuasai, misalnya alamat IP. Tekan **Lanjut** setiap selesai mengisi langkah.',
+      'Pada **Jelaskan dengan sederhana**, bayangkan temanmu baru mendengar istilah itu untuk pertama kalinya.',
+      'Pada **Temukan bagian yang belum jelas**, tulis pertanyaan yang masih membingungkan. Baca sumbermu, lalu tulis koreksinya.',
+      'Pada **Sederhanakan lagi**, tulis ulang dengan satu contoh sehari-hari. Misalnya, alamat IP membantu mengarahkan data seperti alamat rumah membantu kurir.',
+      'Pilih **Simpan ke Smart Notes**, periksa judul dan mata kuliah, lalu simpan. Selesaikan stopwatch dengan tombol centang untuk mencatat durasi.',
+    ],
+    tip: 'Jika ingin melanjutkan nanti, tunggu sampai indikator draf tersimpan sebelum menutup tab. Draf yang disimpan otomatis masih perlu kamu jadikan catatan.',
+  },
+  {
+    id: 'flashcard',
+    group: 'kartu',
+    title: 'Membuat dan mengelola flashcard',
+    page: 'cards',
+    intro:
+      'Satu flashcard berisi pertanyaan dan kunci jawaban. Gunakan satu pertanyaan singkat untuk setiap konsep.',
+    steps: [
+      'Buka **Flashcard** dan pilih **Tambah kartu**. Pilih atau ketik mata kuliah.',
+      'Isi **Pertanyaan**, misalnya “Apa fungsi router?” Lalu tulis kunci di **Jawaban**, misalnya “Meneruskan paket antarjaringan.”',
+      'Tekan **Simpan**. Cari kartu berdasarkan materi atau pilih filter mata kuliah untuk memeriksanya.',
+      'Buka **Ruang Fokus**. Pilih **Active Recall** untuk latihan bebas atau **Spaced Repetition** untuk mengikuti jadwal ulasan.',
+    ],
+    tip: 'Punya catatan panjang? Buat beberapa kartu pendek dari bagian yang paling mudah terlupa.',
+  },
+  {
+    id: 'active-recall',
+    group: 'kartu',
+    title: 'Berlatih dengan Active Recall',
+    page: 'focus',
+    intro:
+      'Latihan ini bisa menggunakan semua kartu dalam mata kuliah pilihanmu. Jadwal ulasan kartu tetap sama.',
+    steps: [
+      'Buka **Ruang Fokus** dan pilih **Active Recall**. Pilih mata kuliah atau gunakan **Semua mata kuliah**.',
+      'Tekan **Mulai latihan**. Stopwatch ikut berjalan. Baca pertanyaan dan tulis jawaban dari ingatan atau jawab dalam hati.',
+      'Tekan **Lihat jawaban** dan cocokkan dengan kunci. Pilih **Belum ingat** atau **Ingat**.',
+      'Setelah kartu terakhir, lihat jumlah jawaban yang diingat. Pilih **Simpan sesi** agar waktu latihan masuk ke Statistik.',
+    ],
+    tip: 'Kalau kamu bisa mengenali jawabannya setelah melihat kunci tetapi belum bisa menjelaskannya sendiri, pilih Belum ingat.',
+  },
+  {
+    id: 'spaced-repetition',
+    group: 'kartu',
+    title: 'Menjadwalkan ulasan dengan Spaced Repetition',
+    page: 'focus',
+    intro:
+      'Mode ini menampilkan kartu yang sudah waktunya diulas. Penilaianmu menentukan kapan masing-masing kartu muncul kembali.',
+    steps: [
+      'Buka **Ruang Fokus** lalu **Spaced Repetition**. Pilih mata kuliah dan tekan **Mulai latihan**.',
+      'Jawab tanpa membuka catatan. Tekan **Lihat jawaban** dan bandingkan dengan kunci.',
+      'Pilih **Lupa** jika perlu mengulang hari ini atau **Sulit** agar kartu dijadwalkan besok.',
+      'Pilih **Ingat** untuk jarak dua kali interval sebelumnya, minimal dua hari. Pilih **Mudah** untuk tiga kali interval sebelumnya, minimal empat hari. Batas terpanjangnya 365 hari.',
+      'Tekan **Simpan sesi** setelah latihan. Untuk mengulang kartu yang dinilai Lupa, pilih **Lihat kartu tersedia** dan mulai putaran baru.',
+    ],
+    tip: 'Jika semua kartu sudah diulas, kamu tetap bisa berlatih dengan Active Recall tanpa memajukan jadwal berikutnya.',
+  },
+  {
+    id: 'jurnal',
+    group: 'riset',
+    title: 'Menyimpan jurnal, DOI, dan PDF',
+    page: 'papers',
+    intro:
+      'Research Manager membantu mencatat sumber bacaan, status baca, dan temuan yang berguna untuk penelitianmu.',
+    steps: [
+      'Buka **Research Manager** lalu **Tambah referensi**. Masukkan judul, penulis, tahun, dan status baca.',
+      'Tempel DOI atau tautan DOI dari halaman penerbit. Masukkan kata kunci yang dipisahkan koma.',
+      'Isi **Ringkasan penelitian**. Catat masalah, metode, temuan, dan kaitannya dengan topikmu.',
+      'Jika ingin menyimpan berkas, pilih satu PDF berukuran maksimal 10 MB. Tekan **Simpan**.',
+      'Buka kembali referensi untuk mengikuti tautan DOI atau memilih **Unduh jurnal PDF**. Gunakan **Edit** untuk mengubah status baca atau mengganti lampiran.',
+    ],
+    tip: 'Kalau berkas terlalu besar, simpan informasi jurnal dan DOI terlebih dahulu. Kamu bisa menambahkan versi PDF yang lebih kecil nanti.',
+  },
+  {
+    id: 'skripsi',
+    group: 'riset',
+    title: 'Mencatat progres dan revisi skripsi',
+    page: 'thesis',
+    intro:
+      'Buat tahap dengan hasil yang jelas, misalnya kajian pustaka, rancangan eksperimen, pengumpulan data, dan analisis.',
+    steps: [
+      'Masuk ke **Progres Skripsi**. Pilih **Ubah judul**, isi atau perbarui judul skripsi, lalu simpan.',
+      'Pilih **Tambah tahap**. Beri judul tahap, isi **Progres (%)** dari 0 sampai 100, dan tambahkan target tanggal bila ada.',
+      'Di **Perkembangan dan catatan revisi**, tulis tanggal bimbingan, arahan dosen, dan langkah berikutnya. Tekan **Simpan**.',
+      'Edit tahap yang sama setelah ada perkembangan. Naikkan progres sesuai hasil yang sudah kamu selesaikan.',
+    ],
+    tip: 'Progres keseluruhan memakai rata-rata persentase semua tahap. Dua tahap dengan progres 100% dan 40% menghasilkan rata-rata 70%.',
+  },
+  {
+    id: 'statistik',
+    group: 'progres',
+    title: 'Membaca statistik dan menambah sesi manual',
+    page: 'stats',
+    intro:
+      'Rekap belajar menghitung waktu dari sesi yang sudah tersimpan. Sesi yang melewati tengah malam dibagi berdasarkan tanggal dalam WIB.',
+    steps: [
+      'Buka **Statistik** untuk melihat durasi hari ini, tujuh hari terakhir, total belajar, dan jumlah hari aktif.',
+      'Di **Riwayat sesi**, pilih tanggal untuk melihat topik, mode, dan lama belajar hari itu.',
+      'Jika lupa menyalakan timer, pilih **Catat durasi manual**. Isi tanggal, topik, dan durasi dalam menit, lalu simpan.',
+      'Jika durasi salah, hapus sesi yang keliru lewat ikon tempat sampah. Masukkan kembali durasi yang benar secara manual.',
+    ],
+    tip: 'Periksa riwayat sebelum menambah sesi manual agar satu kegiatan tidak terhitung dua kali.',
+  },
+  {
+    id: 'roadmap',
+    group: 'progres',
+    title: 'Menyusun Learning Roadmap',
+    page: 'roadmap',
+    intro: 'Ubah kemampuan yang ingin dikuasai menjadi beberapa target yang bisa diuji.',
+    steps: [
+      'Buka **Learning Roadmap** lalu pilih **Tambah target**. Tulis hasil yang bisa diperiksa, misalnya “Membuat jaringan dengan tiga subnet”.',
+      'Pada **Bidang**, pilih Programming, Networking, Cybersecurity, atau ketik bidang lain. Tambahkan tautan materi bila ada.',
+      'Isi persentase awal, target tanggal, dan langkah latihan di **Rencana belajar**. Pilih **Simpan**.',
+      'Setelah latihan, edit target dan perbarui persentasenya. Gunakan filter bidang untuk melihat sasaran yang sedang kamu kerjakan.',
+    ],
+    tip: 'Kalau satu target punya empat latihan dengan beban setara, kamu bisa menambah 25% setiap selesai satu latihan.',
+  },
+  {
+    id: 'pengaturan',
+    group: 'progres',
+    title: 'Mengatur profil dan target harian',
+    page: 'settings',
+    intro:
+      'Sesuaikan kebiasaan belajar, ubah kata sandi, atau bersihkan contoh yang sudah tidak dibutuhkan.',
+    steps: [
+      'Pilih foto atau ikon profil lalu **Pengaturan akun**, atau buka menu **Pengaturan**.',
+      'Pada **Profil dan waktu belajar**, atur nama panggilan dan target harian dalam menit. Contohnya, masukkan 90 untuk target satu setengah jam.',
+      'Periksa durasi fokus dan istirahat, lalu tekan **Simpan pengaturan**.',
+      'Untuk mengganti kata sandi, masukkan kata sandi saat ini, isi yang baru dua kali, lalu pilih **Ubah kata sandi**.',
+      'Jika ada bagian **Data contoh**, baca penjelasan sebelum menekan **Hapus data contoh**. Contoh yang belum diedit dan durasi simulasi akan dihapus setelah kamu mengonfirmasi.',
+    ],
+    tip: 'Di perangkat bersama, pilih Keluar setelah belajar. Hindari membagikan kata sandi kepada siapa pun.',
+  },
+];
+const faq = [
+  [
+    'masuk',
+    'Kenapa aku tidak menemukan tombol Daftar gratis?',
+    'Pendaftaran mandiri mungkin sedang ditutup. Jika sudah punya akun, pilih Masuk. Jika belum, tanyakan akses kepada pengelola StudyPaw.',
+    'akun',
+  ],
+  [
+    'durasi',
+    'Kenapa jam belajar belum bertambah?',
+    'Cek apakah timer masih berjalan atau dijeda. Tekan tanda centang untuk menyimpan sesi, lalu buka Statistik. Waktu istirahat tidak dihitung. Jika lupa menyalakan timer, gunakan Catat durasi manual.',
+    'statistik',
+  ],
+  [
+    'timer',
+    'Apakah timer tetap berjalan kalau tab ditutup?',
+    'Jika timer sudah tersimpan dalam keadaan aktif, waktunya tetap dihitung saat kamu kembali. Buka lagi Ruang Fokus untuk memeriksa hasilnya. Gunakan Jeda sebelum pergi dan jalankan satu sesi di satu tab agar hitungannya konsisten.',
+    'pomodoro',
+  ],
+  [
+    'jadwal',
+    'Kenapa kartu tidak muncul di Spaced Repetition?',
+    'Hanya kartu yang sudah jatuh tempo yang ditampilkan. Periksa filter mata kuliah. Untuk mengulas semua kartu lebih awal, gunakan Active Recall.',
+    'spaced-repetition',
+  ],
+  [
+    'draf',
+    'Di mana hasil latihan Feynman tersimpan?',
+    'Draf bisa dilanjutkan dari mode Feynman. Agar hasilnya muncul di daftar catatan, selesaikan empat langkah, pilih Simpan ke Smart Notes, lalu simpan formulirnya.',
+    'feynman',
+  ],
+  [
+    'pdf',
+    'Kenapa jurnal PDF gagal diunggah?',
+    'Pastikan berkas berupa PDF, maksimal 10 MB, dan koneksi stabil. Coba berkas yang lebih kecil. Kamu tetap dapat mencatat DOI dan ringkasan tanpa lampiran.',
+    'jurnal',
+  ],
+  [
+    'contoh',
+    'Bisakah data contoh dihapus tanpa menghapus catatanku?',
+    'Buka Pengaturan lalu Hapus data contoh. Contoh yang sudah diedit akan tetap tersimpan. Periksa pilihanmu karena contoh yang dihapus tidak dapat dipulihkan dari aplikasi.',
+    'pengaturan',
+  ],
+  [
+    'akses',
+    'Apa yang harus kulakukan jika StudyPaw sulit diakses?',
+    'Periksa koneksi lalu buka Status Layanan. Jika layanan tersedia, coba muat ulang setelah menyimpan pekerjaanmu. Jika masih bermasalah, laporkan waktu kejadian dan pesan kesalahan kepada pengelola tanpa menyertakan informasi akun yang sensitif.',
+    'status',
+  ],
+];

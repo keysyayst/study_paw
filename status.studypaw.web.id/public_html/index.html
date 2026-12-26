@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fffcf8" />
+    <meta
+      name="description"
+      content="Pantau ketersediaan StudyPaw, waktu respons, uptime dan riwayat gangguan."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'"
+    />
+    <title>Status StudyPaw</title>
+    <link rel="icon" href="assets/cat.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/common.css" />
+    <link rel="stylesheet" href="assets/status.css" />
+
+    <script defer src="assets/status.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Langsung ke isi</a>
+    <header>
+      <div class="wrap">
+        <a href="./" class="brand" aria-label="StudyPaw, beranda status"
+          ><img src="assets/cat.svg" width="43" height="42" alt="" />Study<span>Paw</span></a
+        >
+        <nav aria-label="Navigasi utama">
+          <a href="https://docs.studypaw.web.id/"
+            ><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#book-open"></use></svg>
+            Panduan</a
+          >
+          <a href="./" aria-current="page"
+            ><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#activity"></use></svg> Status
+            Layanan</a
+          >
+        </nav>
+        <a class="btn primary" href="https://focus.studypaw.web.id/"
+          ><span>Buka</span> StudyPaw
+          <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg
+        ></a>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <noscript>Aktifkan JavaScript untuk membuka data pemantauan StudyPaw.</noscript>
+      <section class="hero" id="hero">
+        <div class="text">
+          <div class="signal"><i></i> <span id="signal">Status layanan</span></div>
+          <h1 id="headline" role="status">Memuat status StudyPaw…</h1>
+          <p id="subtitle">Mengecek hasil pemantauan terbaru.</p>
+          <div class="stamp">
+            <span class="inline"
+              ><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#clock-3"></use></svg>
+              <span id="checked">Belum ada data</span></span
+            ><button type="button" class="btn" id="refresh" aria-label="Perbarui data status">
+              <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#refresh-cw"></use></svg>
+              <span>Perbarui</span>
+            </button>
+          </div>
+        </div>
+        <img
+          class="art"
+          width="440"
+          height="310"
+          src="assets/mochi.svg"
+          alt="Mochi memantau layanan dari laptop"
+        />
+      </section>
+      <span id="notice" class="sr" role="status"></span>
+      <div class="heading overview">
+        <h2>Ringkasan layanan</h2>
+        <div class="period" role="group" aria-label="Periode pemantauan">
+          <button data-days="1" aria-pressed="true">24 jam</button
+          ><button data-days="7" aria-pressed="false">7 hari</button
+          ><button data-days="30" aria-pressed="false">30 hari</button>
+        </div>
+      </div>
+      <div class="metrics">
+        <article class="panel mint">
+          <div class="badge">
+            <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#heart-pulse"></use></svg>
+          </div>
+          <div>
+            <h3>Uptime</h3>
+            <b id="uptime">—</b>
+            <p id="success">Belum ada pemeriksaan</p>
+          </div>
+        </article>
+        <article class="panel violet">
+          <div class="badge">
+            <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#zap"></use></svg>
+          </div>
+          <div>
+            <h3>Waktu respons</h3>
+            <b id="response">—</b>
+            <p id="latency">Rata-rata saat tersedia</p>
+          </div>
+        </article>
+        <article class="panel peach">
+          <div class="badge">
+            <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#history"></use></svg>
+          </div>
+          <div>
+            <h3>Gangguan</h3>
+            <b id="count">—</b>
+            <p id="failures">Belum ada pemeriksaan</p>
+          </div>
+        </article>
+      </div>
+      <section class="panel service">
+        <div class="heading">
+          <h2 class="inline">
+            <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#activity"></use></svg>
+            Ketersediaan
+          </h2>
+          <a class="text-link" href="https://focus.studypaw.web.id/"
+            >focus.studypaw.web.id
+            <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg
+          ></a>
+        </div>
+        <div id="timeline" aria-label="Ketersediaan per interval"></div>
+        <div class="axis" id="timeAxis"></div>
+        <div class="heading legend">
+          <div class="keys">
+            <span><i class="good"></i>Tersedia</span><span><i class="mixed"></i>Sebagian gagal</span
+            ><span><i class="bad"></i>Gangguan</span><span><i class="none"></i>Tanpa data</span>
+          </div>
+          <small id="coverage"></small>
+        </div>
+      </section>
+      <section class="panel service performance">
+        <div class="heading">
+          <h2 class="inline">
+            <svg class="ico" aria-hidden="true">
+              <use href="assets/icons.svg#chart-no-axes-column"></use>
+            </svg>
+            Waktu respons
+          </h2>
+          <small>Rata-rata per interval · ms</small>
+        </div>
+        <div id="graph"></div>
+        <div class="axis" id="graphAxis"></div>
+      </section>
+      <div id="tip" role="tooltip" hidden></div>
+      <section class="panel service logs">
+        <div class="heading">
+          <h2 class="inline">
+            <svg class="ico" aria-hidden="true"><use href="assets/icons.svg#history"></use></svg> Riwayat
+            gangguan
+          </h2>
+          <small id="zone">Waktu Indonesia Barat</small>
+        </div>
+        <div id="events"></div>
+      </section>
+      <details class="panel guide">
+        <summary>
+          <span class="inline"
+            ><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#info"></use></svg> Bagaimana
+            cara membaca data ini?</span
+          ><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#chevron-down"></use></svg>
+        </summary>
+        <p>
+          Setiap menit, pemantau mencoba membuka halaman masuk StudyPaw. Layanan dianggap tersedia saat
+          halaman itu merespons dalam 10 detik dan formulirnya dikenali. Hasil ini menggambarkan akses
+          dari lokasi pemantau. Proses masuk akun dan fitur lain belum diuji.
+        </p>
+        <p>
+          <strong>Uptime</strong> menunjukkan persentase pemeriksaan yang berhasil.
+          <strong>Cakupan</strong> membandingkan jumlah pemeriksaan dengan jumlah menit dalam periode
+          pilihan. Menit tanpa pemeriksaan tidak memengaruhi uptime. Semua periode berakhir pada menit
+          pemeriksaan terakhir.
+        </p>
+        <p>
+          <strong>Waktu respons</strong> dihitung sejak permintaan dimulai sampai halaman diterima, hanya
+          untuk pemeriksaan yang berhasil. Pilih batang atau titik pada grafik untuk melihat rinciannya.
+          Semua waktu menggunakan WIB.
+        </p>
+        <p>
+          <strong>Gangguan</strong> dimulai saat pemeriksaan gagal dan berakhir saat pemeriksaan
+          berikutnya berhasil. Jika pemantauan terputus, waktu pemulihan tidak diketahui. Riwayat
+          menampilkan hingga 50 gangguan terbaru yang memiliki pemeriksaan gagal dalam periode pilihan.
+        </p>
+        <p>
+          Halaman memuat ulang data tiap menit. Tombol <strong>Perbarui</strong> mengambil hasil terakhir.
+          Setelah tiga menit tanpa hasil baru, status saat ini dianggap belum diketahui.
+        </p>
+      </details>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span class="inline"
+          ><svg class="ico" aria-hidden="true"><use href="assets/icons.svg#paw-print"></use></svg>
+          StudyPaw · Teman belajarmu</span
+        >
+        <div class="links">
+          <a href="https://docs.studypaw.web.id/#tentang">Tentang StudyPaw</a
+          ><a href="https://docs.studypaw.web.id/#faq">FAQ</a><a href="./">Status Layanan</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
